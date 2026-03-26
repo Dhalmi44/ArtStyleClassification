@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Signature OCR Detection</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Detect Signature</button>
+</form>
+
+{% if text %}
+<h3>Detected Text:</h3>
+<p>{{ text }}</p>
+{% endif %}
+
+{% endblock %}

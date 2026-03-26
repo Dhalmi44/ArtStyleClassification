@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Art Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>🎨 Art Knowledge Quiz</h1>
+
+    <form action="/result" method="POST">
+
+        {% for q in questions %}
+        {% set q_index = loop.index0 %}
+
+        <div class="question-card">
+            <h3>Q{{ loop.index }}. {{ q.question }}</h3>
+
+            {% for option in q.options %}
+            <label class="option">
+                <input type="radio"
+                       name="q{{ q_index }}"
+                       value="{{ option }}"
+                       required>
+                {{ option }}
+            </label><br>
+            {% endfor %}
+        </div>
+
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">
+            Submit Quiz
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

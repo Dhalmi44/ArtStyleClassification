@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="quiz-card">
+
+<h2>Question {{qno}} / {{total}}</h2>
+
+<div class="progress-bar">
+<div class="progress" style="width:{{ (qno/total)*100 }}%"></div>
+</div>
+
+<div id="timer">⏱ 10</div>
+
+<form method="POST">
+
+<h3>{{question.question}}</h3>
+
+{% for option in question.options %}
+<label class="option">
+<input type="radio" name="answer" value="{{option}}" required>
+{{option}}
+</label>
+{% endfor %}
+
+<button class="next-btn">Next ➜</button>
+
+</form>
+
+</div>
+
+<p>Question {{qno}} / {{total}}</p>
+
+<div style="width:50%;margin:auto;background:#ccc;height:15px;border-radius:10px;">
+<div style="width:{{ (qno/total)*100 }}%;background:#4CAF50;height:20px;border-radius:10px;"></div>
+</div>
+
+<p id="timer">Time: 10</p>
+
+<script>
+
+let time = 10;
+
+setInterval(function(){
+
+time--;
+document.getElementById("timer").innerText="Time: "+time;
+
+if(time<=0){
+document.forms[0].submit();
+}
+
+},1000);
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="quiz-box">
+
+<h1>🧠 Interactive Gamified Learning</h1>
+
+<form action="/start_quiz" method="POST">
+
+<select name="topic">
+<option value="Artist">Artist Quiz</option>
+<option value="Style">Style Quiz</option>
+<option value="Artist_Style">Artist and Style Quiz</option>
+</select>
+
+<select name="level">
+<option value="Easy">🟢 Easy</option>
+<option value="Medium">🟡 Medium</option>
+<option value="Hard">🔴 Hard</option>
+</select>
+
+<div class="quiz-start">
+
+<button class="btn-start">🚀 Start Quiz</button>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}
+

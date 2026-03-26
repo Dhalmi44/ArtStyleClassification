@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="signature-container">
+
+    <!-- LEFT SIDE : UPLOAD -->
+    <div class="upload-card">
+
+        <h2 class="feature-title">✍ Signature Detection</h2>
+
+        <form method="POST" enctype="multipart/form-data" action="{{ url_for('signature_page') }}">
+
+            <div class="upload-area">
+                <input type="file" name="image" required>
+                <br><br>
+                <button class="predict-btn">Detect Signature</button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- RIGHT SIDE : RESULT -->
+
+    <div class="result-card">
+
+        {% if image_path %}
+
+        <div class="image-frame">
+            <img src="{{ image_path }}" class="art-img" onclick="zoomImage(this)">
+        </div>
+
+        {% endif %}
+
+        {% if signature_text %}
+
+        <div class="signature-result">
+            <h3>Detected Artist</h3>
+            <p>{{ signature_text }}</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ZOOM MODAL -->
+
+<div id="zoomModal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img class="modal-content" id="zoomedImg">
+</div>
+
+<script>
+
+function zoomImage(img){
+document.getElementById("zoomModal").style.display="block";
+document.getElementById("zoomedImg").src=img.src;
+}
+
+function closeModal(){
+document.getElementById("zoomModal").style.display="none";
+}
+
+</script>
+
+{% endblock %}

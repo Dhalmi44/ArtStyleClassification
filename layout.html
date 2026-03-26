@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title style="color:#86165de7;">Arts & AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+    
+</head>
+
+<canvas id="particles"></canvas>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+for (let i = 0; i < 80; i++) {
+    particlesArray.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speedY: Math.random() * 0.5 + 0.2
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particlesArray.forEach(p => {
+        p.y += p.speedY;
+
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+</script>
+<div class="mouse-light"></div>
+
+<script>
+const light = document.querySelector(".mouse-light");
+
+document.addEventListener("mousemove", e => {
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+</script>
+
+<script>
+document.addEventListener("mousemove", e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+    document.querySelector(".bg-animation").style.transform =
+        `translate(${x}px, ${y}px) scale(1.1)`;
+});
+</script>
+<div class="bg-animation"></div>
+
+<body>
+<body>
+<div class="global-shine"></div>
+
+<div class="sidebar">
+    <h2>🎨 Welcome to the World of Art</h2>
+    <a href="/">🏠 Home</a>
+    <a href="/classification">🎨 Style Classification</a>
+    <a href="/author_year">🧑‍🎨 Artist & Year</a>
+    <a href="/quiz">🧠 Quiz</a>
+    <a href="/signature">✍ Signature </a>
+</div>
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

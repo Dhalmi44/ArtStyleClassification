@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Artist & Year Prediction</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Predict</button>
+</form>
+
+{% if artist %}
+<h3>Artist: {{ artist }}</h3>
+<h3>Year: {{ year }}</h3>
+{% endif %}
+
+{% endblock %}

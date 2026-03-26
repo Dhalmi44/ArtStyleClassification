@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="result-card">
+
+<h1 id="msg"></h1>
+<h2 id="score"></h2>
+
+<br>
+
+<a href="/quiz">
+<button>Play Again</button>
+</a>
+
+<a href="/leaderboard">
+<button>Leaderboard</button>
+</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+let s = {{score}};
+let t = {{total}};
+
+document.getElementById("msg").innerText =
+s/t > 0.7 ? "🎉 Congratulations!" : "👍 Good Try!";
+
+let i = 0;
+
+let inter = setInterval(() => {
+
+document.getElementById("score").innerText = i + " / " + t;
+
+i++;
+
+if(i > s){
+
+clearInterval(inter);
+
+confetti({
+particleCount:200,
+spread:90,
+origin:{y:0.6}
+});
+
+}
+
+},60);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Leaderboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+margin-top:40px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:60%;
+}
+
+th,td{
+padding:12px;
+border:1px solid #555;
+}
+
+th{
+background:#333;
+}
+
+tr:nth-child(even){
+background:#222;
+}
+
+.rank{
+font-weight:bold;
+color:gold;
+}
+
+button{
+margin-top:30px;
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏆 Quiz Leaderboard</h1>
+
+<table>
+
+<tr>
+<th>Rank</th>
+<th>Username</th>
+<th>Best Score</th>
+</tr>
+
+{% for row in data %}
+
+<tr>
+<td class="rank">{{ loop.index }}</td>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/quiz">
+<button>Play Quiz Again</button>
+</a>
+
+</body>
+</html>

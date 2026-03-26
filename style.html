@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="predict-container">
+
+<h2>🎨 Multi-Art Style Classification</h2>
+
+
+<form method="POST" action="/classification" enctype="multipart/form-data" class="upload-box" id="uploadForm">
+
+    <input type="file" name="image" required>
+
+    <button type="submit">Predict Style</button>
+
+</form>
+
+{% if image_path or chart %}
+
+<div class="prediction-layout">
+
+{% if image_path %}
+<div class="image-box">
+<img src="{{ image_path }}" class="result-image">
+</div>
+{% endif %}
+
+{% if chart %}
+<div class="chart-box">
+<h3>Prediction Visualization</h3>
+<img src="data:image/png;base64,{{ chart }}" alt="Chart">
+</div>
+{% endif %}
+
+</div>
+
+{% endif %}
+
+
+{% if predictions %}
+
+<h3>Top 3 Style Predictions</h3>
+
+{% for p in predictions %}
+
+<div class="result-card">
+
+<div class="result-text">
+{{ p.label }} — {{ p.confidence }}%
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" style="width: {{ p.confidence }}%"></div>
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+
+<script>
+
+document.querySelector("#uploadForm").addEventListener("submit", function(){
+});
+
+</script>
+
+{% endblock %}
